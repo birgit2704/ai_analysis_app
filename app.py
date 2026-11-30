@@ -314,7 +314,7 @@ if uploaded_file is not None:
     )
 
     with tab_data:
-        st.dataframe(df.head(15), use_container_width=True, hide_index=True)
+        st.dataframe(df.head(15), width="stretch", hide_index=True)
 
     with tab_ask:
         # Quick-select sample prompts for smooth demos
@@ -343,7 +343,7 @@ if uploaded_file is not None:
                 )
             with btn_col:
                 submitted = st.form_submit_button(
-                    "Analyze", type="primary", use_container_width=True
+                    "Analyze", type="primary", width="stretch"
                 )
 
         if submitted and question:
@@ -387,14 +387,14 @@ if uploaded_file is not None:
                         file_name="ai_analysis_report.md",
                         mime="text/markdown",
                         help="Download insights as Markdown",
-                        use_container_width=True,
+                        width="stretch",
                     )
                 with clear_col:
                     st.button(
                         "✕ Clear",
                         on_click=clear_analysis,
                         help="Clear current analysis",
-                        use_container_width=True,
+                        width="stretch",
                     )
 
                 st.markdown(answer)
